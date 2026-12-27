@@ -36,7 +36,7 @@ RUN dotnet ef migrations bundle \
       -o /out/efbundle
 
 # ---- migrator: runs once, applies migrations, exits -----------------------------------
-FROM mcr.microsoft.com/dotnet/runtime-deps:10.0.14 AS migrator
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0.16 AS migrator
 WORKDIR /app
 COPY --from=build /out/efbundle .
 USER $APP_UID
@@ -44,7 +44,7 @@ USER $APP_UID
 ENTRYPOINT ["./efbundle"]
 
 # ---- api: the runtime image ------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.14 AS api
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS api
 WORKDIR /app
 COPY --from=build /out/api .
 # Built-in non-root user of the .NET images: a compromised process cannot write to /app.
