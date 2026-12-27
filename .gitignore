@@ -49,11 +49,6 @@ build/
 *.suo
 *.log
 
-# Temporary OpenDesign test & cleanup
-.tmp-open-design/
-.tmp-ui-ux-pro-max/
-.tmp-taste-skill/
-cleanup-open-design.ps1
 *.tfstate
 *.tfstate.*
 security/out/
@@ -99,3 +94,9 @@ appsettings.*.local.json
 
 # Local clone of the AI team's repo (contract-risk-management); it has its own git.
 AI/
+
+# Personal repos and large local files, never part of this repo
+/Report/
+/thai-nhg/
+/Demo-video*
+.serena/
