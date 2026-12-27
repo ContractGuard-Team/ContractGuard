@@ -26,7 +26,7 @@ ai_instance() {
 
 ai_start() {
   # The worker reaches the Internet (model, Qdrant) only through the proxy, so the proxy comes up first.
-  for NAME in ContractRisk-Proxy ContractRisk-AI-Worker; do
+  for NAME in ContractRisk-Proxy contract-risk-ec2; do
     ID=$(ai_instance "$NAME")
     if [[ -z "$ID" || "$ID" == "None" ]]; then
       echo "❌ Không tìm thấy EC2 $NAME (profile $AI_PROFILE)."
@@ -45,7 +45,7 @@ ai_start() {
 }
 
 ai_stop() {
-  for NAME in ContractRisk-AI-Worker ContractRisk-Proxy; do
+  for NAME in contract-risk-ec2 ContractRisk-Proxy; do
     ID=$(ai_instance "$NAME")
     if [[ -n "$ID" && "$ID" != "None" ]]; then
       echo "🛑 Tắt $NAME ($ID)..."
@@ -56,7 +56,7 @@ ai_stop() {
 
 ai_status() {
   aws ec2 describe-instances --profile "$AI_PROFILE" --region "$REGION" \
-    --filters "Name=tag:Name,Values=ContractRisk-Proxy,ContractRisk-AI-Worker" \
+    --filters "Name=tag:Name,Values=ContractRisk-Proxy,contract-risk-ec2" \
     --query "Reservations[].Instances[].{Name:Tags[?Key=='Name']|[0].Value, Id:InstanceId, State:State.Name}" \
     --output table
 }

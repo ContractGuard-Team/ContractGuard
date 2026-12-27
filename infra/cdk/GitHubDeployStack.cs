@@ -25,10 +25,16 @@ public sealed class GitHubDeployStack : Stack
             MaxSessionDuration = Duration.Hours(1),
             AssumedBy = new WebIdentityPrincipal(github.OidcProviderArn, new Dictionary<string, object>
             {
-                ["StringEquals"] = new Dictionary<string, string>
+                ["StringEquals"] = new Dictionary<string, object>
                 {
                     ["token.actions.githubusercontent.com:aud"] = "sts.amazonaws.com",
-                    ["token.actions.githubusercontent.com:sub"] = "repo:ContractGuard-Team/ContractGuard:ref:refs/heads/main",
+                    // The repo uses GitHub's immutable subject (owner and repo ids in the claim); the plain form is
+                    // kept in case that setting is turned off.
+                    ["token.actions.githubusercontent.com:sub"] = new[]
+                    {
+                        "repo:ContractGuard-Team@347191814/ContractGuard@1433137544:ref:refs/heads/main",
+                        "repo:ContractGuard-Team/ContractGuard:ref:refs/heads/main",
+                    },
                 },
             }),
         });
