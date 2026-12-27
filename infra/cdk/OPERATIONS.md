@@ -34,7 +34,7 @@ cd infra/cdk
 ```
 *(Nếu dùng Git Bash thì thay bằng `./manage-aws-staging.sh stop|start|status`)*
 
-Script bật/tắt luôn **2 EC2 của nhóm AI** (tài khoản `333596350642`, tìm theo tag `Name`): `start` bật `ContractRisk-Proxy` rồi `ContractRisk-AI-Worker`, chờ cả hai chạy, sau đó bật API; `stop` tắt API rồi tắt hai máy; `status` in thêm trạng thái hai máy. Máy AI chỉ chạy khi web chạy để tiết kiệm chi phí (Approver 2026-11-26).
+Script bật/tắt luôn **2 EC2 của nhóm AI** (tài khoản `333596350642`, tìm theo tag `Name`): `start` bật `ContractRisk-Proxy` rồi `contract-risk-ec2`, chờ cả hai chạy, sau đó bật API; `stop` tắt API rồi tắt hai máy; `status` in thêm trạng thái hai máy. Máy AI chỉ chạy khi web chạy để tiết kiệm chi phí (Approver 2026-11-26).
 
 - Cần profile `se-cli` (đặt biến `AI_PROFILE` nếu dùng tên khác). Worker cần thêm 1–2 phút sau khi EC2 chạy để các container lên.
 - Bỏ qua máy AI: `-NoAi` (PowerShell) hoặc `--no-ai` (Git Bash), ví dụ khi nhóm AI đang tự chạy máy để thử.

@@ -23,7 +23,7 @@ function Get-AiInstance([string]$Name) {
 
 function Start-AiMachines {
     # The worker reaches the Internet (model, Qdrant) only through the proxy, so the proxy comes up first.
-    foreach ($Name in "ContractRisk-Proxy", "ContractRisk-AI-Worker") {
+    foreach ($Name in "ContractRisk-Proxy", "contract-risk-ec2") {
         $Id = Get-AiInstance $Name
         if (-not $Id -or $Id -eq "None") {
             Write-Error "❌ Không tìm thấy EC2 $Name (profile $AiProfile)."
@@ -40,7 +40,7 @@ function Start-AiMachines {
 }
 
 function Stop-AiMachines {
-    foreach ($Name in "ContractRisk-AI-Worker", "ContractRisk-Proxy") {
+    foreach ($Name in "contract-risk-ec2", "ContractRisk-Proxy") {
         $Id = Get-AiInstance $Name
         if ($Id -and $Id -ne "None") {
             Write-Host "🛑 Tắt $Name ($Id)..." -ForegroundColor Yellow
@@ -86,7 +86,7 @@ switch ($Action) {
         if (-not $NoAi) {
             Write-Host "📊 EC2 của nhóm AI:" -ForegroundColor Cyan
             aws ec2 describe-instances --profile $AiProfile --region $Region `
-                --filters "Name=tag:Name,Values=ContractRisk-Proxy,ContractRisk-AI-Worker" `
+                --filters "Name=tag:Name,Values=ContractRisk-Proxy,contract-risk-ec2" `
                 --query "Reservations[].Instances[].{Name:Tags[?Key=='Name']|[0].Value, Id:InstanceId, State:State.Name}" `
                 --output table
         }

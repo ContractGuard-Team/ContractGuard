@@ -125,7 +125,7 @@ Nhóm AI chuyển worker vào VPC riêng (`ContractGuard-ArchitectureByTeamAIv2.
 | Thứ | Giá trị |
 |---|---|
 | VPC | `ContractRisk-VPC` 10.20.0.0/16, `ap-southeast-1` |
-| Worker | EC2 `ContractRisk-AI-Worker` (`m7i-flex.large`, không GPU) ở subnet isolated 10.20.10.0/24, không IP public, không route ra Internet; 9 container Docker Compose; IMDSv2, hop limit 2 |
+| Worker | EC2 `contract-risk-ec2` (`m7i-flex.large`, không GPU) ở subnet isolated 10.20.10.0/24, không IP public, không route ra Internet; 9 container Docker Compose; IMDSv2, hop limit 2 |
 | Ra Internet | Qua Squid `:3128` trên EC2 `ContractRisk-Proxy` (t3.micro, subnet public 10.20.1.0/24), chỉ hostname trong allowlist (model Gemini, Qdrant Cloud `:6333`, Langfuse, Tavily, Supabase, vanban.chinhphu.vn) |
 | Tới AWS | VPC endpoint: S3 và DynamoDB (gateway), SQS, Secrets Manager, SSM, ssmmessages, STS (interface, private DNS) |
 | Quản trị | SSM Session Manager, không mở SSH |
